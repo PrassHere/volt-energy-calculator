@@ -11,9 +11,14 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(): View
+    public function index(): View|\Illuminate\Http\RedirectResponse
     {
         $user = Auth::user();
+
+        // Khusus akun admin: hanya kelola tips
+        if ($user->email === 'admin@gmail.com') {
+            return redirect()->route('admin.tips');
+        }
 
         // 1) Statistik dari tabel perangkats (query agregat)
         $statistik = Perangkat::statistik($user->email);

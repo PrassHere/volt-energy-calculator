@@ -77,4 +77,16 @@ class KalkulatorEnergiTest extends TestCase
 
         $this->assertEqualsWithDelta($p->biaya_bulanan, $h['biaya']['bulanan'], 0.01);
     }
+
+    public function test_waktu_hitung_kurang_dari_dua_detik(): void
+    {
+        $mulai = microtime(true);
+
+        for ($i = 0; $i < 1000; $i++) {
+            KalkulatorEnergi::hitung(900, 8, 1444);
+        }
+
+        $durasi = microtime(true) - $mulai;
+        $this->assertLessThan(2.0, $durasi);
+    }
 }

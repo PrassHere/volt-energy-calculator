@@ -6,11 +6,12 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     // Email dipakai sebagai primary key (sesuai migration)
     protected $table = 'users';
@@ -67,5 +68,11 @@ class User extends Authenticatable
     public function getInisialAttribute(): string
     {
         return strtoupper(mb_substr($this->nama, 0, 1));
+    }
+
+    // Cek apakah user adalah administrator
+    public function isAdmin(): bool
+    {
+        return $this->email === 'admin@gmail.com';
     }
 }
