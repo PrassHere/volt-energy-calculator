@@ -4,17 +4,17 @@
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
-            "runtime": "vercel-php@0.7.3"
+            "runtime": "vercel-php@0.8.0"
         }
     },
     "routes": [
         {
-            "src": "/(css|js|fonts)/(.*)",
-            "dest": "/public/$1/$2"
+            "src": "/(css|js|fonts|build)/(.*)",
+            "dest": "/$1/$2"
         },
         {
             "src": "/(favicon\\.ico|robots\\.txt|style\\.css)",
-            "dest": "/public/$1"
+            "dest": "/$1"
         },
         {
             "src": "/(.*)",
