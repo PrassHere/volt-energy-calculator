@@ -1,6 +1,11 @@
-<aside class="fixed left-0 top-0 h-full w-[230px] bg-inverse-surface flex flex-col py-8 z-50">
-    <div class="px-6 mb-10">
-        <h1 class="text-headline-md font-headline-md font-bold text-on-secondary">Volt Energy Calculator</h1>
+<div id="mobileNavBackdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+<aside id="sidebarNav" class="fixed left-0 top-0 h-full w-[230px] bg-inverse-surface flex flex-col py-6 lg:py-8 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out overflow-y-auto">
+    <div class="px-6 mb-8 lg:mb-10 flex items-center justify-between gap-2">
+        <h1 class="text-headline-sm lg:text-headline-md font-headline-md font-bold text-on-secondary leading-tight">Volt Energy Calculator</h1>
+        <button id="btnCloseMobileNav" type="button" class="lg:hidden text-on-secondary/80 hover:text-on-secondary p-1 rounded-lg" aria-label="Tutup menu">
+            <span class="material-symbols-outlined">close</span>
+        </button>
     </div>
 
     <nav class="flex-grow">

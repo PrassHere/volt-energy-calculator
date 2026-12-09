@@ -107,7 +107,7 @@ tailwind.config = {
     @stack('styles')
 </head>
 
-<body class="bg-surface text-on-surface font-sans">
+<body class="bg-surface text-on-surface font-sans overflow-x-hidden">
 
     @if (request()->is('/') || request()->is('login') || request()->is('registrasi'))
 
@@ -119,7 +119,7 @@ tailwind.config = {
         {{-- Halaman aplikasi dengan sidebar --}}
         @include('partials.nav')
 
-        <div class="ml-60 min-h-screen flex flex-col">
+        <div class="ml-0 lg:ml-[230px] min-h-screen flex flex-col min-w-0">
 
             @include('partials.header')
 
@@ -141,6 +141,8 @@ tailwind.config = {
     </script>
 
     <script src="{{ asset('js/volt-api.js') }}"></script>
+    <script src="{{ asset('js/prevent-duplicate-submit.js') }}"></script>
+    <script src="{{ asset('js/mobile-nav.js') }}"></script>
     @stack('scripts')
 
 </body>

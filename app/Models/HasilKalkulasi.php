@@ -95,4 +95,49 @@ class HasilKalkulasi extends Model
 
         return (int) $hasil->n === 0 ? null : (float) $hasil->total;
     }
+
+    /**
+     * KF-05: hitung dan simpan hasil kalkulasi satu periode untuk SEMUA perangkat milik user.
+     * Satu baris per perangkat per periode; menghitung ulang memperbarui baris yang sama.
+     */
+    public static function hitungUlang(string $email, ?string $periode = null, ?Carbon $tanggal = null): int
+    {
+        $periode ??= self::periodeBulan($tanggal);
+        $tanggalInput = ($tanggal ?? Carbon::today())->toDateString();
+
+        $perangkats = Perangkat::where('email', $email)->get();
+        if ($perangkats->isEmpty()) {
+            return 0;
+        }
+
+        $rincianBiaya = [];
+        $totalBiaya = 0.0;
+
+        foreach ($perangkats as $p) {
+            $biaya = KalkulatorEnergi::rincian((float) $p->kwh, (float) $p->tarif_listrik)['biaya']['bulanan'];
+            $rincianBiaya[$p->id_perangkat] = $biaya;
+            $totalBiaya += $biaya;
+        }
+
+        $totalBiaya = round($totalBiaya, 2);
+
+        foreach ($perangkats as $p) {
+            static::updateOrCreate(
+                [
+                    'email'        => $email,
+                    'id_perangkat' => $p->id_perangkat,
+                    'periode'      => $periode,
+                ],
+                [
+                    'kwh'             => (float) $p->kwh,
+                    'durasi'          => (float) $p->waktu_penggunaan,
+                    'biaya_perangkat' => $rincianBiaya[$p->id_perangkat],
+                    'total_biaya'     => $totalBiaya,
+                    'tanggal_input'   => $tanggalInput,
+                ]
+            );
+        }
+
+        return $perangkats->count();
+    }
 }
